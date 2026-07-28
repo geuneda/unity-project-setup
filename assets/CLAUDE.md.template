@@ -1,0 +1,56 @@
+# {{PROJECT_NAME}}
+
+Unity {{UNITY_VERSION}} 프로젝트. C# 9.0, 명시적 네임스페이스.
+
+## 금지 패턴
+
+- 싱글톤 금지 (MainInstaller 서비스 로케이터 사용)
+- static mutable state 금지 (서비스를 통해 접근)
+- 2단계 이상 MonoBehaviour 상속 금지
+- MonoBehaviour에 비즈니스 로직 직접 구현 금지 (POCO 분리)
+- God class 금지 (단일 책임 원칙)
+- Resources 폴더 사용 최소화 (Addressables 사용)
+
+## 아키텍처 원칙
+
+- Model: POCO + ObservableField 상태 관리
+- View: MonoBehaviour/UI Toolkit, 표시만
+- Presenter: UiPresenter 상속, View와 Model 연결
+- Service: MainInstaller 바인딩, 인터페이스로 접근
+- Config: 구글시트 임포터가 채우는 ScriptableObject, ConfigsProvider로 접근
+- 객체 간 통신: MessageBroker Pub/Sub 우선, 직접 참조 최소화
+- 에셋 로딩: AssetResolverService + Addressables (직접 Resources.Load 금지)
+
+## 프레임워크 스킬 필수 규칙
+
+Geuneda API 코드 작성·수정 전 반드시 해당 스킬을 invoke하여 API 사양 확인.
+
+| using 네임스페이스            | 필수 스킬                      |
+| ----------------------------- | ------------------------------ |
+| `Geuneda.DataExtensions`      | `/geuneda-gamedata`            |
+| `Geuneda.Services`            | `/geuneda-services`            |
+| `Geuneda.UiService`           | `/geuneda-uiservice`           |
+| `Geuneda.StatechartMachine`   | `/geuneda-statechart`          |
+| `Geuneda.InputExtensions`     | `/geuneda-inputextensions`     |
+| `Geuneda.NativeUi`            | `/geuneda-nativeui`            |
+| `Geuneda.NotificationService` | `/geuneda-notificationservice` |
+| `Geuneda.GoogleSheetImporter` | `/geuneda-googlesheetimporter` |
+
+## 검증
+
+- 코드 변경은 컴파일 확인, 기능·UI·씬·설정 변경은 `/verify-loop` 스킬로 완료 검증한다:
+  PlayMode 테스트 → 실제 플레이 → Game View 스크린샷 육안검증, 실패 시 수정 후 반복.
+- 파일이 생성됐다는 사실만으로 통과 처리하지 않는다.
+
+{{REPORT_SECTION}}
+
+<!--
+{{REPORT_SECTION}} 치환용 (보고 스킬 설치 시 아래 블록을 스킬 이름만 맞춰 삽입,
+미설치 시 섹션 제거):
+
+## 커밋 후 보고
+
+**커밋을 마치면 `/report-discord` 스킬을 실행해 팀 채널에 보고한다.** 기능 요약과 육안 검증
+스크린샷을 함께 올리며, 사용자에게 다시 묻지 않고 바로 보낸다. 오타 수정처럼 알릴 내용이 없는
+커밋은 건너뛴다.
+-->
