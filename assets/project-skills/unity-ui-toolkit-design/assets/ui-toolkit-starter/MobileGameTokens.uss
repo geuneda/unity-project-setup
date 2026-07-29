@@ -1,0 +1,39 @@
+.mg-theme {
+    --mg-color-canvas: rgb(24, 176, 224);
+    --mg-color-canvas-deep: rgb(12, 124, 185);
+    --mg-color-surface: rgb(247, 245, 231);
+    --mg-color-raised: rgb(255, 255, 255);
+    --mg-color-chrome: rgb(45, 39, 39);
+    --mg-color-ink: rgb(35, 35, 43);
+    --mg-color-muted: rgb(100, 108, 122);
+    --mg-color-primary: rgb(104, 224, 65);
+    --mg-color-primary-pressed: rgb(73, 181, 42);
+    --mg-color-secondary: rgb(255, 199, 36);
+    --mg-color-premium: rgb(151, 50, 222);
+    --mg-color-danger: rgb(241, 61, 80);
+    --mg-color-outline: rgb(39, 42, 52);
+    --mg-color-scrim: rgba(15, 18, 28, 0.72);
+
+    --mg-space-1: 4px;
+    --mg-space-2: 8px;
+    --mg-space-3: 12px;
+    --mg-space-4: 16px;
+    --mg-space-6: 24px;
+    --mg-space-8: 32px;
+
+    --mg-radius-chip: 8px;
+    --mg-radius-control: 12px;
+    --mg-radius-card: 16px;
+    --mg-radius-hero: 24px;
+
+    --mg-type-caption: 12px;
+    --mg-type-small: 14px;
+    --mg-type-body: 16px;
+    --mg-type-title: 20px;
+    --mg-type-display: 28px;
+
+    --mg-control-min: 48px;
+    --mg-button-height: 52px;
+    --mg-nav-height: 68px;
+    --mg-outline-width: 3px;
+}

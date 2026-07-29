@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity UI Toolkit Design"
+  short_description: "Build polished, consistent mobile game UI Toolkit screens"
+  default_prompt: "Use $unity-ui-toolkit-design to design and verify a polished mobile game UI Toolkit screen."

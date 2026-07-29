@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MobileGameTokens.uss" />
+    <Style src="MobileGameComponents.uss" />
+    <ui:VisualElement name="screen-root" class="mg-theme mg-screen">
+        <ui:VisualElement name="safe-area" class="mg-safe-area">
+            <ui:VisualElement class="mg-header">
+                <ui:Label text="{{SCREEN_NAME}}" class="mg-header__title" />
+                <ui:VisualElement class="mg-resource-chip">
+                    <ui:Label text="1,250" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="content" class="mg-content">
+                <ui:VisualElement class="mg-hero">
+                    <ui:Label text="CURRENT MISSION" class="mg-card__meta" />
+                    <ui:Label text="Reach the next camp" class="mg-display" />
+                </ui:VisualElement>
+                <ui:VisualElement class="mg-card">
+                    <ui:VisualElement>
+                        <ui:Label text="Daily reward" class="mg-card__title" />
+                        <ui:Label text="Ready to claim" class="mg-card__meta" />
+                    </ui:VisualElement>
+                    <ui:Button name="primary-action" text="CLAIM" class="mg-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="bottom-navigation" class="mg-nav">
+                <ui:Button name="nav-home" text="HOME" class="mg-nav__item mg-nav__item--selected" />
+                <ui:Button name="nav-play" text="PLAY" class="mg-nav__item" />
+                <ui:Button name="nav-shop" text="SHOP" class="mg-nav__item" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

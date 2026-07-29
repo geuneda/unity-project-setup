@@ -1,0 +1,40 @@
+# {{PROJECT_NAME}}
+
+Unity {{UNITY_VERSION}} project. Use C# 9.0 and explicit namespaces.
+
+## Architecture
+
+- Keep Models as POCOs with observable state.
+- Keep Views limited to presentation and input forwarding.
+- Connect Models and Views through presenters derived from `UiPresenter`.
+- Bind services through `MainInstaller` and access them through interfaces.
+- Prefer `MessageBroker` pub/sub over direct cross-feature references.
+- Load production assets through `AssetResolverService` and Addressables.
+- Keep configuration in imported ScriptableObjects exposed by `ConfigsProvider`.
+
+## Prohibited patterns
+
+- Do not add singletons, mutable static state, god classes, or business logic in Views.
+- Do not create MonoBehaviour inheritance chains deeper than one custom base.
+- Do not use `Resources.Load` for production assets that belong in Addressables.
+- Do not overwrite scenes, prefabs, settings, or generated `.meta` GUIDs without evidence.
+
+## Framework skills
+
+Before using a geuneda API, load the matching installed skill or inspect package documentation.
+
+## UI Toolkit quality
+
+- Invoke `unity-ui-toolkit-design` for UXML, USS, UIDocument, PanelSettings, mobile UI, HUD,
+  navigation, popups, reference-image recreation, or visual quality work.
+- Put structure in UXML, shared presentation in USS, and behavior/binding in C#.
+- Use semantic tokens/classes and no inline UXML styles.
+- Keep persistent controls in a safe-area element and hit targets at least 48 logical pixels.
+- Verify 360×800, 390×844, and 430×932 or equivalent landscape sizes.
+- Use `ListView` for long collections and transform/opacity for animation.
+
+## Verification
+
+- Use `verify-loop` for gameplay, UI, scene, prefab, or settings changes.
+- Verify compilation, focused tests, real Play Mode, and inspected Game View PNGs.
+- Do not declare completion with new Console errors or exceptions.

@@ -1,0 +1,9 @@
+{
+  "class_prefix": "mg-",
+  "token_file_glob": "*Tokens.uss",
+  "minimum_touch_target": 48,
+  "minimum_font_size": 12,
+  "maximum_selector_depth": 3,
+  "require_safe_area_on_screens": true,
+  "screen_file_glob": "*Screen.uxml"
+}
