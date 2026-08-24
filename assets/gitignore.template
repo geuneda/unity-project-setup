@@ -49,7 +49,7 @@ crashlytics-build.properties
 /[Aa]ssets/AddressableAssetsData/*/*.bin*
 /[Aa]ssets/StreamingAssets/aa/*
 
-# MCP (프로젝트별 포트, 로컬 전용)
+# 레거시 Unity-MCP 잔재 (프로젝트별 포트, 로컬 전용) — 현재 스택은 유저 스코프 MCP 라 생성되지 않음
 .mcp.json
 .ai-game-dev/
 

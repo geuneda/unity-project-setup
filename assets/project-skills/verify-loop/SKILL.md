@@ -19,19 +19,20 @@ description: "Unity 작업을 완료하기 전 컴파일/PlayMode 테스트, 실
 
 ## 2. 자동 검증 반복
 
-1. Unity MCP `ping`과 에디터 상태를 확인한다. Unity 인스턴스가 여러 개면 프로젝트 경로
-   응답으로 대상 에디터가 맞는지 확인한다.
-2. 열린 씬을 저장한 뒤 `tests-run`으로 변경에 가까운 PlayMode 테스트를 실행한다.
+1. `unity status` 와 `unity command editor_status` 로 연결과 에디터 상태를 확인한다. Unity 인스턴스가
+   여러 개면 `--project-path` 로 대상 에디터를 고정한다.
+2. 열린 씬을 저장한 뒤 `unity command run_tests --mode PlayMode --filter <네임스페이스.클래스>` 로
+   변경에 가까운 테스트를 실행한다 (결과는 동기 반환).
 3. 완료 직전에 관련 PlayMode 스위트 전체를 실행한다. 실패 결과에는 메시지와 스택을 포함한다.
 4. 실패, 컴파일 오류 또는 예외 로그가 하나라도 있으면 원인을 고치고 2단계부터 다시 반복한다.
 
-테스트 실행이 `Processing`이면 도메인 리로드가 끝난 뒤 결과를 다시 확인한다. CLI 시간 초과만으로
-실패로 단정하지 말고 Unity에서 실행 중인지 확인해 완료 결과를 회수한다.
+도메인 리로드 중이면 503(Server Busy)이 온다. `unity command recompile_status` 가 `up_to_date`/`completed`
+가 될 때까지 폴링한 뒤 다시 실행한다. 긴 스위트는 `--timeout` 을 늘리거나 `--detach` 후 `test_status` 로 회수한다.
 
 ## 3. 실제 플레이와 육안검증
 
-1. Unity를 Play Mode로 전환하고 부팅 완료를 확인한다.
-2. MCP 도구나 안전한 검증 코드를 사용해 변경된 기능의 대표 상태와 경계 상태를 재현한다.
+1. `unity command editor_play` 로 Play Mode 에 진입하고 부팅 완료를 확인한다 (`editor_status` 의 `playMode`).
+2. `unity command eval '<C#>'` 이나 안전한 검증 코드를 사용해 변경된 기능의 대표 상태와 경계 상태를 재현한다.
 3. 스크린샷을 PNG로 저장한다:
 
 ```bash
@@ -45,7 +46,7 @@ python3 .claude/skills/verify-loop/scripts/capture_game_view.py \
    - 빈 화면, 잘림, 겹침, NaN 레이아웃, 유령 요소가 없는가
    - 타깃 해상도(모바일이면 세로 화면)에서 텍스트와 버튼이 읽히는가
    - 로딩/입력/전환 전후가 의도대로 동작하는가
-   - 새 Error/Exception 로그가 없는가
+   - 새 Error/Exception 로그가 없는가 (`unity command console --tail 50`)
 
 5. 하나라도 실패하면 캡처를 폐기하고 구현 수정 → 자동 테스트 → 실제 플레이 → 새 캡처 순서로
    반복한다.

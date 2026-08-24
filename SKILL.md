@@ -1,6 +1,6 @@
 ---
 name: unity-project-setup
-description: "신규 또는 기존 Unity 프로젝트에 Claude Code와 Codex 공용 개발 스택을 셋업할 때 사용한다. geuneda 패키지, Unity-MCP(IvanMurzak), UI Toolkit 모바일게임 디자인 스킬, PlayMode/스크린샷 검증 루프, 선택적 Discord/Slack 보고, CLAUDE.md, AGENTS.md, Unity .gitignore를 설치한다. 트리거: 유니티 프로젝트 세팅, 새 유니티 프로젝트 셋업, geuneda 스택 설치, Unity MCP 설치, UI Toolkit 에이전트 환경 구성."
+description: "신규 또는 기존 Unity 프로젝트에 Claude Code와 Codex 공용 개발 스택을 셋업할 때 사용한다. geuneda 패키지, Unity 공식 CLI(`unity`) + Pipeline 패키지, UI Toolkit 모바일게임 디자인 스킬, PlayMode/스크린샷 검증 루프, 선택적 Discord/Slack 보고, CLAUDE.md, AGENTS.md, Unity .gitignore를 설치한다. 트리거: 유니티 프로젝트 세팅, 새 유니티 프로젝트 셋업, geuneda 스택 설치, Unity CLI 설치, Pipeline 패키지 설치, UI Toolkit 에이전트 환경 구성."
 ---
 
 # Unity 프로젝트 올인원 세팅
@@ -32,7 +32,7 @@ grep m_EditorVersion: "$UP/ProjectSettings/ProjectVersion.txt"
 - 프로젝트를 못 찾으면 사용자에게 경로를 묻는다. 프로젝트 자체가 없으면 Unity Hub로 먼저
   생성해야 한다고 안내하고 중단한다 (에디터 버전과 템플릿은 사용자가 고른다).
 - git 저장소가 아니면 `git init` 한다.
-- `node`/`npm`이 없으면 Unity-MCP 단계에서 필요하다고 미리 알린다.
+- 에디터 버전이 6000.0 미만이면 2단계(Pipeline 패키지)를 쓸 수 없다고 미리 알린다.
 
 ## 1. 패키지 설치 (geuneda 프레임워크 + 공통 의존성)
 
@@ -50,29 +50,52 @@ Test Framework를 manifest.json에 추가한다. 이미 있는 항목은 건너�
 - 특정 커밋에 고정하고 싶으면 git URL 뒤에 `#<sha>`를 붙인다
   (예: 재현 가능한 빌드가 필요한 팀 프로젝트의 `com.geuneda.services`).
 
-## 2. Unity-MCP 설치 (IvanMurzak/Unity-MCP)
+## 2. Unity CLI + Pipeline 패키지 설치 (Unity 공식)
+
+에디터 제어는 Unity 공식 `unity` CLI 와 `com.unity.pipeline` 패키지를 쓴다.
+**IvanMurzak Unity-MCP(`com.ivanmurzak.unity.mcp`, `Assets/Plugins/NuGet/`)와는 Roslyn DLL 이
+이중 로드되어 양쪽 eval 이 모두 죽으므로 공존 불가** — 발견되면 3단계 전에 제거한다.
 
 ```bash
-command -v unity-mcp-cli >/dev/null || npm install -g unity-mcp-cli
-grep -q "com.ivanmurzak.unity.mcp" "$UP/Packages/manifest.json" || unity-mcp-cli install-plugin "$UP"
-unity-mcp-cli setup-mcp claude-code "$UP"
-unity-mcp-cli setup-mcp codex "$UP"
+export UNITY_NO_BANNER=1 UNITY_NON_INTERACTIVE=1
+# CLI (머신 전역, 1회)
+command -v unity >/dev/null || curl -fsSL https://public-cdn.cloud.unity3d.com/hub/prod/cli/install.sh | UNITY_CLI_CHANNEL=beta bash
+# 에이전트 스킬 + MCP 설정 (머신 전역, 1회)
+[ -d ~/.claude/skills/unity-cli ] || unity skill install claude-code
+[ -d ~/.agents/skills/unity-cli ] || unity skill install codex
+unity mcp configure claude-code   # claude mcp add --scope user unity-editor-mcp unity mcp (멱등)
+unity mcp configure codex
+# 프로젝트 패키지
+grep -q '"com.unity.pipeline"' "$UP/Packages/manifest.json" || unity pipeline install --project-path "$UP"
 ```
 
-설치 후 사용자에게 안내할 것:
-
-- **Unity 에디터에서 프로젝트를 열거나 리로드**해야 패키지가 임포트되고 MCP 브릿지가 뜬다.
-- 브릿지가 뜬 뒤 Claude Code와 Codex에서 **세션 재시작 또는 MCP 재연결**이 필요하다.
-- `manifest.json`(플러그인 + openupm 스코프 레지스트리)은 커밋 대상, `.mcp.json`(프로젝트별
-  고유 포트)은 로컬 전용 — 4단계의 .gitignore 템플릿에 이미 포함돼 있다.
-
-에디터가 이미 실행 중이고 `unity-mcp-cli status "$UP"`가 available이면 MCP 도구 래퍼
-스킬도 생성한다 (에디터가 꺼져 있으면 실패하므로 시도하지 않는다):
+기존 Unity-MCP 잔재 제거 (있을 때만):
 
 ```bash
-unity-mcp-cli setup-skills claude-code "$UP"
-unity-mcp-cli setup-skills codex "$UP"
+if grep -q com.ivanmurzak.unity.mcp "$UP/Packages/manifest.json"; then
+  python3 - "$UP" <<'EOF'
+import json,sys,pathlib
+p=pathlib.Path(sys.argv[1])/'Packages/manifest.json'; d=json.load(p.open())
+d['dependencies'].pop('com.ivanmurzak.unity.mcp',None)
+for r in d.get('scopedRegistries',[]):
+    r['scopes']=[x for x in r['scopes'] if x not in ('com.ivanmurzak','extensions.unity')]
+d['scopedRegistries']=[r for r in d.get('scopedRegistries',[]) if r['scopes']]
+p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n')
+EOF
+  rm -rf "$UP/Assets/Plugins/NuGet" "$UP/Assets/Plugins/NuGet.meta" "$UP/.mcp.json" "$UP/.ai-game-dev"
+  # 플러그인이 자동 생성한 툴 문서(.claude/skills/<tool-name>/) 도 제거한다 — ping, script-execute 등 77종
+fi
 ```
+
+설치 후 안내:
+
+- 에디터에서 프로젝트를 열거나(이미 열려 있으면 **포커스**) 패키지 리졸브가 돌아야 서버가 뜬다.
+  `unity status` 에 포트와 `ready` 가 보이면 연결된 것이다. 안 보이면 에디터를 전면화하거나
+  `unity pipeline list` 로 패키지 상태를 본다.
+- `manifest.json` 의 `com.unity.pipeline` 은 커밋 대상이다. 프로젝트별 `.mcp.json` 은 더 이상 만들지 않는다
+  (MCP 는 유저 스코프 `unity-editor-mcp` 하나로 모든 프로젝트를 커버).
+- 컴파일 에러 상태에서는 Pipeline 이 로드되지 않아 연결이 끊긴다. 이때는 `Logs/`/`Editor.log` 로 에러를 읽는다.
+- 확인: `unity command eval 'return UnityEngine.Application.unityVersion;'`, `unity list` (내장 명령 전체).
 
 ## 3. 프로젝트 스킬 설치 (UI Toolkit + 검증 루프 + 보고)
 
@@ -85,7 +108,7 @@ python3 "$SKILL_DIR/scripts/install_agent_skills.py" "$UP"
 다음 두 스킬을 `.claude/skills`와 `.agents/skills`에 모두 설치한다:
 
 - `unity-ui-toolkit-design`: UXML/USS, PanelSettings, UIDocument, Safe Area, 모바일 게임 화면,
-  레퍼런스 재현, 품질 감사, MCP 시각 검증.
+  레퍼런스 재현, 품질 감사, Unity CLI 시각 검증.
 - `verify-loop`: 테스트 → 실제 Play Mode → Game View PNG 육안검증.
 
 UI Toolkit 작업에서는 `unity-ui-toolkit-design`을 먼저 사용하고 최종 검증은 `verify-loop`로
@@ -146,12 +169,12 @@ Codex가 동일 규칙을 자동으로 읽도록 `$SKILL_DIR/assets/AGENTS.md.te
 
 없으면 `$SKILL_DIR/assets/gitignore.template`를 `$UP/.gitignore`로 복사한다.
 이미 있으면 다음 항목만 빠져 있는지 확인해 추가한다:
-`.mcp.json`, `.claude/settings.local.json`, `.ai-game-dev/`.
+`.mcp.json`, `.claude/settings.local.json`, `.ai-game-dev/` (앞 둘은 레거시 Unity-MCP 잔재 차단용).
 
 ## 5. 마무리 검증
 
 1. `python3 -m json.tool "$UP/Packages/manifest.json" > /dev/null` — JSON 유효성.
-2. 에디터가 실행 중이면 MCP 콘솔 로그로 컴파일 에러가 없는지 확인한다.
+2. 에디터가 실행 중이면 `unity command recompile_status` 와 `unity command console --tail 30` 으로 컴파일 에러가 없는지 확인한다.
    실행 중이 아니면 배치모드 컴파일 확인 명령을 안내한다:
 
    ```bash
@@ -160,6 +183,6 @@ Codex가 동일 규칙을 자동으로 읽도록 `$SKILL_DIR/assets/AGENTS.md.te
    grep "error CS" /tmp/setup-compile.log
    ```
 
-3. 사용자에게 요약을 보고한다: 추가된 패키지 목록, MCP 상태(브릿지 연결 여부와 다음 행동),
-   Claude/Codex에 설치된 프로젝트 스킬, 생성/병합된 파일. 남은 수동 단계(에디터 열기, MCP 재연결,
+3. 사용자에게 요약을 보고한다: 추가된 패키지 목록, Unity CLI 연결 상태(`unity status` 결과와 다음 행동),
+   Claude/Codex에 설치된 프로젝트 스킬, 생성/병합된 파일. 남은 수동 단계(에디터 열기/포커스,
    웹훅 URL 입력 등)를 명시한다.

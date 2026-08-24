@@ -1,6 +1,6 @@
 ---
 name: unity-ui-toolkit-design
-description: Build, revise, diagnose, or review polished Unity UI Toolkit interfaces with Unity MCP. Use automatically for UXML, USS, UIDocument, PanelSettings, runtime UI controllers, mobile game HUDs, shops, inventories, battle passes, popups, bottom navigation, reference-image recreation, safe-area bugs, responsive layouts, UI consistency audits, or requests to improve agent-authored Unity UI quality.
+description: Build, revise, diagnose, or review polished Unity UI Toolkit interfaces with the Unity CLI (com.unity.pipeline). Use automatically for UXML, USS, UIDocument, PanelSettings, runtime UI controllers, mobile game HUDs, shops, inventories, battle passes, popups, bottom navigation, reference-image recreation, safe-area bugs, responsive layouts, UI consistency audits, or requests to improve agent-authored Unity UI quality.
 ---
 
 # Unity UI Toolkit Design
@@ -11,8 +11,8 @@ valid UXML or a successful import; prove the result in Game View.
 ## Load only what is needed
 
 - Always read [references/quality-contract.md](references/quality-contract.md).
-- Read [references/unity-mcp-workflow.md](references/unity-mcp-workflow.md) when Unity MCP is
-  available or requested.
+- Read [references/unity-cli-workflow.md](references/unity-cli-workflow.md) when a connected Editor
+  (`unity status` shows `ready`) is available or requested.
 - Read [references/runtime-patterns.md](references/runtime-patterns.md) when creating UIDocument,
   PanelSettings, safe-area, or runtime controller code.
 - Copy from `assets/ui-toolkit-starter/` when the project lacks an equivalent token system.
@@ -23,7 +23,7 @@ valid UXML or a successful import; prove the result in Game View.
 ### 1. Inspect
 
 Determine the Unity version, orientation, target resolutions, existing UXML/USS, PanelSettings,
-UIDocument, themes, fonts, sprites, controllers, localization policy, and active MCP tools.
+UIDocument, themes, fonts, sprites, controllers, localization policy, and the commands exposed by `unity list`.
 Capture a baseline Game View and Console state.
 
 For reference images, extract hierarchy, repeated components, color/type/spacing roles, depth,

@@ -33,6 +33,13 @@ Before using a geuneda API, load the matching installed skill or inspect package
 - Verify 360×800, 390×844, and 430×932 or equivalent landscape sizes.
 - Use `ListView` for long collections and transform/opacity for animation.
 
+## Editor control
+
+- Drive the running Editor through the Unity CLI (`unity command <name>`, backed by `com.unity.pipeline`):
+  `eval`, `console`, `editor_play`/`editor_stop`, `capture_game_view`, `run_tests`, scene/prefab commands.
+  Load the global `unity-cli` skill for usage. Do not install IvanMurzak Unity-MCP; it conflicts with the
+  Pipeline package's Roslyn assemblies.
+
 ## Verification
 
 - Use `verify-loop` for gameplay, UI, scene, prefab, or settings changes.

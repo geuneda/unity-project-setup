@@ -36,6 +36,12 @@ Geuneda API 코드 작성·수정 전 반드시 해당 스킬을 invoke하여 AP
 | `Geuneda.NotificationService` | `/geuneda-notificationservice` |
 | `Geuneda.GoogleSheetImporter` | `/geuneda-googlesheetimporter` |
 
+## 에디터 제어
+
+- Unity 공식 CLI `unity` + `com.unity.pipeline` 패키지. 실행 중 에디터에 `unity command <name>`
+  (eval, console, editor_play/stop, capture_game_view, run_tests, 씬/프리팹 명령). 사용법은 글로벌 `unity-cli` 스킬.
+- IvanMurzak Unity-MCP(`com.ivanmurzak.unity.mcp`, `Assets/Plugins/NuGet/`)는 Roslyn 충돌로 공존 불가 — 설치 금지.
+
 ## 검증
 
 - 코드 변경은 컴파일 확인, 기능·UI·씬·설정 변경은 `/verify-loop` 스킬로 완료 검증한다:

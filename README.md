@@ -8,8 +8,8 @@ Codex 공용 스킬.
 1. **geuneda 프레임워크** — gamedata, services, uiservice, statechart, inputextensions,
    nativeui, notificationservice, googlesheetimporter + 공통 의존성(UniTask, Addressables 등)을
    `Packages/manifest.json`에 추가
-2. **Unity-MCP (IvanMurzak)** — `unity-mcp-cli`, `com.ivanmurzak.unity.mcp` 플러그인,
-   프로젝트별 고유 포트 `.mcp.json`
+2. **Unity 공식 CLI + Pipeline** — `unity` CLI(베타), `unity-cli` 에이전트 스킬, 유저 스코프 MCP
+   `unity-editor-mcp`, 프로젝트 `com.unity.pipeline` 패키지 (레거시 IvanMurzak Unity-MCP 는 충돌하므로 제거)
 3. **unity-ui-toolkit-design 스킬** — UXML/USS, 디자인 토큰, Safe Area, PanelSettings,
    모바일 해상도, 레퍼런스 재현, 품질 감사와 Game View 증거 루프
 4. **verify-loop 스킬** — PlayMode 테스트 → 실제 플레이 → Game View 스크린샷 육안검증을
@@ -17,7 +17,7 @@ Codex 공용 스킬.
 5. **report-discord / report-slack 스킬 (선택)** — 커밋 직후 기능 요약과 검증 스크린샷을
    팀 채널에 자동 보고
 6. **CLAUDE.md + AGENTS.md** — 양쪽 에이전트가 공유하는 아키텍처, UI, 검증 규칙
-7. **.gitignore** — Unity 표준 + MCP/로컬 비밀 설정 제외
+7. **.gitignore** — Unity 표준 + 로컬 비밀 설정 제외
 
 ## 설치
 
@@ -65,5 +65,5 @@ unity-project-setup/
 ## 요구 사항
 
 - macOS, Unity 6+, Unity Hub
-- Node.js/npm (unity-mcp-cli 설치용)
+- Unity 6.0+ 에디터 (Pipeline 패키지 요구), `unity` CLI 는 스킬이 자동 설치
 - Python 3 (스크립트 실행용)
