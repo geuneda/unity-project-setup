@@ -59,7 +59,7 @@ Test Framework를 manifest.json에 추가한다. 이미 있는 항목은 건너�
 ```bash
 export UNITY_NO_BANNER=1 UNITY_NON_INTERACTIVE=1
 # CLI (머신 전역, 1회)
-command -v unity >/dev/null || curl -fsSL https://public-cdn.cloud.unity3d.com/hub/prod/cli/install.sh | UNITY_CLI_CHANNEL=beta bash
+command -v unity >/dev/null || curl -fsSL https://public-cdn.cloud.unity3d.com/hub/prod/cli/install.sh | bash
 # 에이전트 스킬 + MCP 설정 (머신 전역, 1회)
 [ -d ~/.claude/skills/unity-cli ] || unity skill install claude-code
 [ -d ~/.agents/skills/unity-cli ] || unity skill install codex

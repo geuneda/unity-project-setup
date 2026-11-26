@@ -15,7 +15,7 @@ Set `UNITY_NO_BANNER=1 UNITY_NON_INTERACTIVE=1`.
 | Play Mode | `editor_play`, `editor_pause`, `editor_stop` |
 | Game View resolution | `eval` with `UnityEditor.GameViewSizes` / `PlayerSettings` (no dedicated command yet) |
 | Game View screenshot | `capture_game_view --source screen --save_path Assets/Temp/x.png` (Assets-relative only) |
-| Tests | `list_tests`, `run_tests --mode EditMode|PlayMode --filter <prefix>` |
+| Tests | `list_tests`, `run_tests --mode PlayMode --filter <prefix>` |
 
 If a capability is absent, use safe local operations and explicitly identify the missing proof.
 
