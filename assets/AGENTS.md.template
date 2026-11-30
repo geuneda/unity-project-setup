@@ -43,5 +43,6 @@ Before using a geuneda API, load the matching installed skill or inspect package
 ## Verification
 
 - Use `verify-loop` for gameplay, UI, scene, prefab, or settings changes.
-- Verify compilation, focused tests, real Play Mode, and inspected Game View PNGs.
+- Verify compilation, then real Play Mode: drive the changed feature through player input and inspect Game View PNGs.
+- PlayMode test code is not Play Mode verification. Do not write tests that only assert values, references, or settings; delete such tests when you find them.
 - Do not declare completion with new Console errors or exceptions.

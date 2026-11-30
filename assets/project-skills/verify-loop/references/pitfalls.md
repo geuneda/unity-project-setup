@@ -10,10 +10,8 @@
   `unity command editor_focus` 로 에디터를 전면화한다.
 - **여러 Unity 인스턴스**: `unity status` 로 포트/프로젝트를 확인하고 `--project-path` 로 대상을 고정한다.
   `ps aux | grep MacOS/Unity`로 확인할 때 결과를 `head`로 자르면 다른 프로젝트 인스턴스만 보일 수 있다.
-- **에디터가 열려 있으면 배치모드 `-runTests` 불가** → `unity command run_tests` 를 사용한다.
-  타임아웃(기본 30초) 시 `--timeout` 을 늘리거나 `--detach` 후 `test_status` 로 회수한다.
-- **APFS 클론 우회**: 원본 에디터 lock과 무관하게 배치모드 테스트가 필요하면
-  `cp -Rc <proj> <proj>_verify`로 copy-on-write 클론을 만들어 실행한다.
+- 부트 씬을 연달아 다시 로드하면 이전 부트스트랩의 await가 뒤늦게 돌아와 파괴된 객체를
+  만질 수 있다. 재로드 관련 변경은 실제 에디터 환경에서도 검증한다.
 
 ## Unity CLI(com.unity.pipeline) 규약
 
@@ -46,10 +44,3 @@
 - 에디터에 도킹된 다른 창이 반투명 프레임으로 겹쳐 찍힐 수 있다. 게임 요소인지 애매하면
   카메라 캡처, `panel.Pick(x,y)`, 요소 `worldBound`로 판별한다.
 - 최종 보고에는 통과 상태를 명확히 보여주는 캡처만 쓴다.
-
-## 테스트 픽스처
-
-- 실제 `TickService`를 PlayMode 테스트 픽스처에 만들면 `DontDestroyOnLoad` 오브젝트가 남아
-  이후 플레이 부팅을 망칠 수 있다. Stub 구현을 사용한다.
-- 부트 씬을 연달아 다시 로드하면 이전 부트스트랩의 await가 뒤늦게 돌아와 파괴된 객체를
-  만질 수 있다. 재로드 관련 변경은 실제 에디터 환경에서도 검증한다.

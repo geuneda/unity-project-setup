@@ -1,6 +1,6 @@
 ---
 name: unity-project-setup
-description: "신규 또는 기존 Unity 프로젝트에 Claude Code와 Codex 공용 개발 스택을 셋업할 때 사용한다. geuneda 패키지, Unity 공식 CLI(`unity`) + Pipeline 패키지, UI Toolkit 모바일게임 디자인 스킬, PlayMode/스크린샷 검증 루프, 선택적 Discord/Slack 보고, CLAUDE.md, AGENTS.md, Unity .gitignore를 설치한다. 트리거: 유니티 프로젝트 세팅, 새 유니티 프로젝트 셋업, geuneda 스택 설치, Unity CLI 설치, Pipeline 패키지 설치, UI Toolkit 에이전트 환경 구성."
+description: "신규 또는 기존 Unity 프로젝트에 Claude Code와 Codex 공용 개발 스택을 셋업할 때 사용한다. geuneda 패키지, Unity 공식 CLI(`unity`) + Pipeline 패키지, UI Toolkit 모바일게임 디자인 스킬, 플레이모드 검증 루프, 선택적 Discord/Slack 보고, CLAUDE.md, AGENTS.md, Unity .gitignore를 설치한다. 트리거: 유니티 프로젝트 세팅, 새 유니티 프로젝트 셋업, geuneda 스택 설치, Unity CLI 설치, Pipeline 패키지 설치, UI Toolkit 에이전트 환경 구성."
 ---
 
 # Unity 프로젝트 올인원 세팅
@@ -109,7 +109,7 @@ python3 "$SKILL_DIR/scripts/install_agent_skills.py" "$UP"
 
 - `unity-ui-toolkit-design`: UXML/USS, PanelSettings, UIDocument, Safe Area, 모바일 게임 화면,
   레퍼런스 재현, 품질 감사, Unity CLI 시각 검증.
-- `verify-loop`: 테스트 → 실제 Play Mode → Game View PNG 육안검증.
+- `verify-loop`: 컴파일 확인 → 실제 Play Mode 에서 입력 조작 → Game View PNG 육안검증.
 
 UI Toolkit 작업에서는 `unity-ui-toolkit-design`을 먼저 사용하고 최종 검증은 `verify-loop`로
 마무리한다.

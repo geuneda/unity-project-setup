@@ -12,7 +12,7 @@ Codex 공용 스킬.
    `unity-editor-mcp`, 프로젝트 `com.unity.pipeline` 패키지 (레거시 IvanMurzak Unity-MCP 는 충돌하므로 제거)
 3. **unity-ui-toolkit-design 스킬** — UXML/USS, 디자인 토큰, Safe Area, PanelSettings,
    모바일 해상도, 레퍼런스 재현, 품질 감사와 Game View 증거 루프
-4. **verify-loop 스킬** — PlayMode 테스트 → 실제 플레이 → Game View 스크린샷 육안검증을
+4. **verify-loop 스킬** — 플레이모드 검증(실제 플레이 → 입력 조작 → Game View 스크린샷 육안검증)을
    실패 시 반복하는 완료 검증 루프 (실전에서 얻은 함정 지식베이스 포함)
 5. **report-discord / report-slack 스킬 (선택)** — 커밋 직후 기능 요약과 검증 스크린샷을
    팀 채널에 자동 보고
