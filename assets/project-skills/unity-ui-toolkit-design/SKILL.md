@@ -1,6 +1,6 @@
 ---
 name: unity-ui-toolkit-design
-description: Build, revise, diagnose, or review polished Unity UI Toolkit interfaces with the Unity CLI (com.unity.pipeline). Use automatically for UXML, USS, UIDocument, PanelSettings, runtime UI controllers, mobile game HUDs, shops, inventories, battle passes, popups, bottom navigation, reference-image recreation, safe-area bugs, responsive layouts, UI consistency audits, or requests to improve agent-authored Unity UI quality.
+description: Build, revise, diagnose, or review polished Unity UI Toolkit interfaces with the Unity CLI (com.unity.pipeline). Use automatically for UXML, USS, UIDocument, PanelSettings, runtime UI controllers, mobile game HUDs, shops, inventories, equipment screens, item detail, stat panels, reward popups, result screens, quest/mail lists, battle passes, popups, bottom navigation, reference-image recreation, safe-area bugs, responsive layouts, UI consistency audits, or requests to improve agent-authored Unity UI quality.
 ---
 
 # Unity UI Toolkit Design
@@ -15,6 +15,11 @@ valid UXML or a successful import; prove the result in Game View.
   (`unity status` shows `ready`) is available or requested.
 - Read [references/runtime-patterns.md](references/runtime-patterns.md) when creating UIDocument,
   PanelSettings, safe-area, or runtime controller code.
+- Read [references/archetypes.md](references/archetypes.md) when a screen is an inventory, item
+  detail, shop, stat panel, reward popup, battle result, or quest/mail list, or when choosing grid
+  columns and cell sizes.
+- Read [references/motion-presets.md](references/motion-presets.md) when adding open/close, press,
+  claim, value-change, or state-change motion.
 - Copy from `assets/ui-toolkit-starter/` when the project lacks an equivalent token system.
 - Preserve coherent project conventions instead of forcing the starter namespace.
 
@@ -30,6 +35,11 @@ For reference images, extract hierarchy, repeated components, color/type/spacing
 navigation, and state grammar. Do not copy proprietary logos, characters, or named assets.
 
 ### 2. Declare the UI contract
+
+First check `references/archetypes.md`. If the requested screen is an inventory or equipment screen,
+item detail, shop, stat panel, reward popup, result screen, or list (quests, mail, ranking), start
+from the matching archetype with `new_screen.py --archetype` (step 3) instead of designing the
+layout from scratch. Design from scratch only when no archetype fits, and say which one was closest.
 
 Before editing, define:
 
@@ -63,6 +73,27 @@ python3 <skill-dir>/scripts/new_screen.py \
 ```
 
 Treat the output as a guarded starting point, not finished art.
+
+For a screen that matches a kit archetype:
+
+1. Write the request as the five axes in `references/archetypes.md` and pick an archetype ID
+   (L01, L02, L03, L04, L06, L07, L09). L05 and L08 are not in the kit.
+2. Generate it:
+   `python3 <skill-dir>/scripts/new_screen.py --name Shop --output Assets/UI/Shop --archetype L03 --columns 3`.
+   The screen UXML goes to `--output`. Shared files (tokens, components, layouts, motion USS,
+   `SafeAreaController.cs`, guardrails) go once to `--kit-dir` (default: the sibling `Kit` folder,
+   here `Assets/UI/Kit`) and are never overwritten, even with `--force`. `SafeAreaController.cs` is
+   skipped when the project's `Assets` folder already has one. Columns: L01 2-6, L03 2-3.
+3. Connect the tone: replace the contents of `Kit/MobileGameTokens.uss` with the project tone
+   (keep `.mg-theme` and the variable names; `assets/tones/EmberTokens.uss` is an example).
+   Bind real data and switch sample states with state classes; on every bind also call
+   `button.SetEnabled(canAct)` for cell and row actions.
+4. Modal archetypes (L02, L04, L06) are full-area absolute layers. Attach them with the procedure in
+   `references/archetypes.md` section 8. Attach motion presets per trigger from
+   `references/motion-presets.md`. Change timings only in `Kit/MotionTimings.uss`.
+5. Run the project check: `audit_ui.py` on the parent folder that holds `Kit` and the screens
+   (for example `Assets/UI`), then one Play Mode screenshot per screen for real text length, large
+   numbers, and art ratio.
 
 ### 4. Run the evidence loop
 

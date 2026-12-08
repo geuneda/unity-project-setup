@@ -1,0 +1,192 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MobileGameTokens.uss" />
+    <Style src="MobileGameComponents.uss" />
+    <Style src="MobileGameLayouts.uss" />
+    <Style src="MotionTimings.uss" />
+    <Style src="MotionPresets.uss" />
+    <ui:VisualElement name="screen-root" class="mg-theme mg-screen">
+        <ui:VisualElement name="safe-area" class="mg-safe-area">
+            <ui:VisualElement class="mg-header">
+                <ui:Label text="{{SCREEN_NAME}}" class="mg-header__title" />
+                <ui:VisualElement name="currency-bar" class="mg-currency-bar">
+                    <ui:VisualElement class="mg-currency">
+                        <ui:Label text="골" class="mg-currency__icon" />
+                        <ui:Label text="128,450" class="mg-currency__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-currency">
+                        <ui:Label text="보" class="mg-currency__icon mg-currency__icon--premium" />
+                        <ui:Label text="2,380" class="mg-currency__value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:ScrollView name="content" class="mg-page mg-body" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                <ui:Label text="오늘의 상품 · 12:30 후 갱신" class="mg-section" />
+                <ui:VisualElement name="main-grid" class="mg-grid mg-grid--cols-3">
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-product">
+                            <ui:VisualElement class="mg-product__shadow" />
+                            <ui:VisualElement class="mg-product__face" />
+                            <ui:VisualElement class="mg-product__body">
+                                <ui:Label text="x100" class="mg-product__amount" />
+                                <ui:VisualElement class="mg-product__art">
+                                    <ui:Label text="보석" class="mg-product__pic mg-grade-3" />
+                                    <ui:Label text="품절" class="mg-product__overlay mg-product__overlay--soldout" />
+                                    <ui:Label text="잠김" class="mg-product__overlay mg-product__overlay--locked" />
+                                </ui:VisualElement>
+                                <ui:Label text="오늘 1회" class="mg-product__bonus" />
+                                <ui:Button text="무료" class="mg-product__price" />
+                            </ui:VisualElement>
+                            <ui:Label text="" class="mg-product__tag" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-product mg-product--discount">
+                            <ui:VisualElement class="mg-product__shadow" />
+                            <ui:VisualElement class="mg-product__face" />
+                            <ui:VisualElement class="mg-product__body">
+                                <ui:Label text="x500" class="mg-product__amount" />
+                                <ui:VisualElement class="mg-product__art">
+                                    <ui:Label text="보석" class="mg-product__pic mg-grade-3" />
+                                    <ui:Label text="품절" class="mg-product__overlay mg-product__overlay--soldout" />
+                                    <ui:Label text="잠김" class="mg-product__overlay mg-product__overlay--locked" />
+                                </ui:VisualElement>
+                                <ui:Label text="정가 3,000" class="mg-product__bonus" />
+                                <ui:Button text="2,400" class="mg-product__price" />
+                            </ui:VisualElement>
+                            <ui:Label text="-20%" class="mg-product__tag" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-product mg-product--soldout">
+                            <ui:VisualElement class="mg-product__shadow" />
+                            <ui:VisualElement class="mg-product__face" />
+                            <ui:VisualElement class="mg-product__body">
+                                <ui:Label text="x10" class="mg-product__amount" />
+                                <ui:VisualElement class="mg-product__art">
+                                    <ui:Label text="열쇠" class="mg-product__pic mg-grade-4" />
+                                    <ui:Label text="품절" class="mg-product__overlay mg-product__overlay--soldout" />
+                                    <ui:Label text="잠김" class="mg-product__overlay mg-product__overlay--locked" />
+                                </ui:VisualElement>
+                                <ui:Label text="오늘 0회" class="mg-product__bonus" />
+                                <ui:Button text="품절" class="mg-product__price" enabled="false" />
+                            </ui:VisualElement>
+                            <ui:Label text="" class="mg-product__tag" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-product mg-product--bought">
+                            <ui:VisualElement class="mg-product__shadow" />
+                            <ui:VisualElement class="mg-product__face" />
+                            <ui:VisualElement class="mg-product__body">
+                                <ui:Label text="x1" class="mg-product__amount" />
+                                <ui:VisualElement class="mg-product__art">
+                                    <ui:Label text="상자" class="mg-product__pic mg-grade-2" />
+                                    <ui:Label text="품절" class="mg-product__overlay mg-product__overlay--soldout" />
+                                    <ui:Label text="잠김" class="mg-product__overlay mg-product__overlay--locked" />
+                                </ui:VisualElement>
+                                <ui:Label text="다음 12:00" class="mg-product__bonus" />
+                                <ui:Button text="구매함" class="mg-product__price" enabled="false" />
+                            </ui:VisualElement>
+                            <ui:Label text="" class="mg-product__tag" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-product mg-product--locked">
+                            <ui:VisualElement class="mg-product__shadow" />
+                            <ui:VisualElement class="mg-product__face" />
+                            <ui:VisualElement class="mg-product__body">
+                                <ui:Label text="x3" class="mg-product__amount" />
+                                <ui:VisualElement class="mg-product__art">
+                                    <ui:Label text="상자" class="mg-product__pic mg-grade-5" />
+                                    <ui:Label text="품절" class="mg-product__overlay mg-product__overlay--soldout" />
+                                    <ui:Label text="잠김" class="mg-product__overlay mg-product__overlay--locked" />
+                                </ui:VisualElement>
+                                <ui:Label text="레벨 10 필요" class="mg-product__bonus" />
+                                <ui:Button text="9,900" class="mg-product__price" enabled="false" />
+                            </ui:VisualElement>
+                            <ui:Label text="" class="mg-product__tag" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-product">
+                            <ui:VisualElement class="mg-product__shadow" />
+                            <ui:VisualElement class="mg-product__face" />
+                            <ui:VisualElement class="mg-product__body">
+                                <ui:Label text="12,000" class="mg-product__amount" />
+                                <ui:VisualElement class="mg-product__art">
+                                    <ui:Label text="골드" class="mg-product__pic mg-grade-1" />
+                                    <ui:Label text="품절" class="mg-product__overlay mg-product__overlay--soldout" />
+                                    <ui:Label text="잠김" class="mg-product__overlay mg-product__overlay--locked" />
+                                </ui:VisualElement>
+                                <ui:Label text="+10% 보너스" class="mg-product__bonus" />
+                                <ui:Button text="1,200" class="mg-product__price" />
+                            </ui:VisualElement>
+                            <ui:Label text="" class="mg-product__tag" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label text="보석" class="mg-section mg-section--spaced" />
+                <ui:VisualElement name="gem-grid" class="mg-grid mg-grid--cols-3">
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-product">
+                            <ui:VisualElement class="mg-product__shadow" />
+                            <ui:VisualElement class="mg-product__face" />
+                            <ui:VisualElement class="mg-product__body">
+                                <ui:Label text="x60" class="mg-product__amount" />
+                                <ui:VisualElement class="mg-product__art">
+                                    <ui:Label text="보석" class="mg-product__pic mg-grade-3" />
+                                    <ui:Label text="품절" class="mg-product__overlay mg-product__overlay--soldout" />
+                                    <ui:Label text="잠김" class="mg-product__overlay mg-product__overlay--locked" />
+                                </ui:VisualElement>
+                                <ui:Label text=" " class="mg-product__bonus" />
+                                <ui:Button text="1,200" class="mg-product__price" />
+                            </ui:VisualElement>
+                            <ui:Label text="" class="mg-product__tag" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-product">
+                            <ui:VisualElement class="mg-product__shadow" />
+                            <ui:VisualElement class="mg-product__face" />
+                            <ui:VisualElement class="mg-product__body">
+                                <ui:Label text="x330" class="mg-product__amount" />
+                                <ui:VisualElement class="mg-product__art">
+                                    <ui:Label text="보석" class="mg-product__pic mg-grade-3" />
+                                    <ui:Label text="품절" class="mg-product__overlay mg-product__overlay--soldout" />
+                                    <ui:Label text="잠김" class="mg-product__overlay mg-product__overlay--locked" />
+                                </ui:VisualElement>
+                                <ui:Label text="+10% 보너스" class="mg-product__bonus" />
+                                <ui:Button text="5,900" class="mg-product__price" />
+                            </ui:VisualElement>
+                            <ui:Label text="" class="mg-product__tag" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-product">
+                            <ui:VisualElement class="mg-product__shadow" />
+                            <ui:VisualElement class="mg-product__face" />
+                            <ui:VisualElement class="mg-product__body">
+                                <ui:Label text="x1,800" class="mg-product__amount" />
+                                <ui:VisualElement class="mg-product__art">
+                                    <ui:Label text="보석" class="mg-product__pic mg-grade-4" />
+                                    <ui:Label text="품절" class="mg-product__overlay mg-product__overlay--soldout" />
+                                    <ui:Label text="잠김" class="mg-product__overlay mg-product__overlay--locked" />
+                                </ui:VisualElement>
+                                <ui:Label text="+20% 보너스" class="mg-product__bonus" />
+                                <ui:Button text="29,000" class="mg-product__price" />
+                            </ui:VisualElement>
+                            <ui:Label text="" class="mg-product__tag" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:ScrollView>
+            <ui:VisualElement name="bottom-navigation" class="mg-nav mg-nav--equal">
+                <ui:Button name="nav-shop" text="상점" class="mg-nav__item mg-nav__item--selected" />
+                <ui:Button name="nav-bag" text="가방" class="mg-nav__item" />
+                <ui:Button name="nav-play" text="전투" class="mg-nav__item" />
+                <ui:Button name="nav-event" text="도전" class="mg-nav__item" />
+                <ui:Button name="nav-guild" text="길드" class="mg-nav__item" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

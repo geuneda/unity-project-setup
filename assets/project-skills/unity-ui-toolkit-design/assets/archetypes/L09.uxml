@@ -1,0 +1,85 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MobileGameTokens.uss" />
+    <Style src="MobileGameComponents.uss" />
+    <Style src="MobileGameLayouts.uss" />
+    <Style src="MotionTimings.uss" />
+    <Style src="MotionPresets.uss" />
+    <ui:VisualElement name="screen-root" class="mg-theme mg-screen">
+        <ui:VisualElement name="safe-area" class="mg-safe-area">
+            <ui:VisualElement class="mg-header">
+                <ui:Label text="{{SCREEN_NAME}}" class="mg-header__title" />
+                <ui:Button name="close" text="닫기" class="mg-close" />
+            </ui:VisualElement>
+            <ui:VisualElement name="content" class="mg-page">
+                <ui:VisualElement name="filter-tabs" class="mg-tabs">
+                    <ui:Button text="전체" class="mg-tab mg-tab--selected" />
+                    <ui:Button text="일일" class="mg-tab" />
+                    <ui:Button text="주간" class="mg-tab" />
+                    <ui:Button text="업적" class="mg-tab" />
+                </ui:VisualElement>
+                <ui:ScrollView name="list" class="mg-body" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                    <ui:VisualElement name="rows" class="mg-list">
+                        <ui:VisualElement class="mg-row mg-row--claimable mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-row__face" />
+                            <ui:Label text="퀘" class="mg-row__art mg-grade-3" />
+                            <ui:VisualElement class="mg-row__body">
+                                <ui:Label text="적 30마리 처치" class="mg-row__title" />
+                                <ui:Label text="완료 · 골드 500" class="mg-row__meta" />
+                            </ui:VisualElement>
+                            <ui:Button text="받기" class="mg-row__action" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-row mg-row--progress mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-row__face" />
+                            <ui:Label text="퀘" class="mg-row__art mg-grade-2" />
+                            <ui:VisualElement class="mg-row__body">
+                                <ui:Label text="장비 강화 3회" class="mg-row__title" />
+                                <ui:Label text="진행 1/3" class="mg-row__meta" />
+                            </ui:VisualElement>
+                            <ui:Button text="이동" class="mg-row__action" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-row mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-row__face" />
+                            <ui:Label text="퀘" class="mg-row__art mg-grade-1" />
+                            <ui:VisualElement class="mg-row__body">
+                                <ui:Label text="상점 방문" class="mg-row__title" />
+                                <ui:Label text="진행 0/1" class="mg-row__meta" />
+                            </ui:VisualElement>
+                            <ui:Button text="이동" class="mg-row__action" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-row mg-row--claimed mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-row__face" />
+                            <ui:Label text="퀘" class="mg-row__art mg-grade-2" />
+                            <ui:VisualElement class="mg-row__body">
+                                <ui:Label text="로그인 보상" class="mg-row__title" />
+                                <ui:Label text="받음" class="mg-row__meta" />
+                            </ui:VisualElement>
+                            <ui:Button text="완료" class="mg-row__action" enabled="false" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-row mg-row--locked mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-row__face" />
+                            <ui:Label text="잠" class="mg-row__art mg-grade-1" />
+                            <ui:VisualElement class="mg-row__body">
+                                <ui:Label text="길드 가입" class="mg-row__title" />
+                                <ui:Label text="레벨 15에 열림" class="mg-row__meta" />
+                            </ui:VisualElement>
+                            <ui:Button text="잠김" class="mg-row__action" enabled="false" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-row mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-row__face" />
+                            <ui:Label text="퀘" class="mg-row__art mg-grade-4" />
+                            <ui:VisualElement class="mg-row__body">
+                                <ui:Label text="보스 1회 처치" class="mg-row__title" />
+                                <ui:Label text="진행 0/1" class="mg-row__meta" />
+                            </ui:VisualElement>
+                            <ui:Button text="이동" class="mg-row__action" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement name="footer" class="mg-footer">
+                <ui:Label text="받을 보상 1건" class="mg-footer__label" />
+                <ui:Button name="claim-all" text="모두 받기" class="mg-button mg-footer__cta" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

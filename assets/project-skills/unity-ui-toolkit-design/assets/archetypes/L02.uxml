@@ -1,0 +1,63 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MobileGameTokens.uss" />
+    <Style src="MobileGameComponents.uss" />
+    <Style src="MobileGameLayouts.uss" />
+    <Style src="MotionTimings.uss" />
+    <Style src="MotionPresets.uss" />
+    <ui:VisualElement name="screen-root" class="mg-theme mg-overlay mg-m01 mg-m01--open">
+        <ui:VisualElement name="safe-area" class="mg-safe-area">
+            <ui:VisualElement name="frame" class="mg-center">
+                <ui:VisualElement name="panel" class="mg-panel mg-m01__panel">
+                    <ui:VisualElement class="mg-panel__shadow" />
+                    <ui:VisualElement class="mg-panel__face" />
+                    <ui:VisualElement class="mg-panel__head">
+                        <ui:Label text="{{SCREEN_NAME}}" class="mg-panel__title" />
+                        <ui:Button name="close" text="닫기" class="mg-close" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-detail__top">
+                        <ui:VisualElement class="mg-item mg-item--equipped mg-detail__item">
+                            <ui:VisualElement class="mg-item__shadow" />
+                            <ui:VisualElement class="mg-item__face" />
+                            <ui:Label text="R" class="mg-item__art mg-grade-3" />
+                            <ui:Label text="방" class="mg-item__kind" />
+                            <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                            <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                            <ui:Label text="Lv.12" class="mg-item__qty" />
+                            <ui:Label text="잠김" class="mg-item__lock" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-detail__info">
+                            <ui:Label text="희귀 · Lv.12/30" class="mg-detail__level" />
+                            <ui:Label text="연습용 갑옷. 받는 피해를 조금 줄인다." class="mg-detail__desc" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="능력치 비교" class="mg-section" />
+                    <ui:VisualElement class="mg-stat mg-stat--up">
+                        <ui:Label text="체력" class="mg-stat__name" />
+                        <ui:Label text="1,240" class="mg-stat__value" />
+                        <ui:Label text="+120" class="mg-stat__delta mg-m04 mg-m04--shown" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-stat mg-stat--up">
+                        <ui:Label text="방어력" class="mg-stat__name" />
+                        <ui:Label text="86" class="mg-stat__value" />
+                        <ui:Label text="+6" class="mg-stat__delta mg-m04 mg-m04--shown" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-stat mg-stat--down">
+                        <ui:Label text="이동 속도" class="mg-stat__name" />
+                        <ui:Label text="100%" class="mg-stat__value" />
+                        <ui:Label text="-5%" class="mg-stat__delta mg-m04 mg-m04--shown" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-stat">
+                        <ui:Label text="치명타" class="mg-stat__name" />
+                        <ui:Label text="4.5%" class="mg-stat__value" />
+                        <ui:Label text="" class="mg-stat__delta mg-m04 mg-m04--shown" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="actions" class="mg-cta-row">
+                        <ui:Button name="action-1" text="해제" class="mg-button mg-cta mg-cta--alt" />
+                        <ui:Button name="action-2" text="강화" class="mg-button mg-cta" />
+                        <ui:Button name="action-3" text="판매" class="mg-button mg-cta mg-cta--alt" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

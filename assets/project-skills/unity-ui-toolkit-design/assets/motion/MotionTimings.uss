@@ -1,0 +1,18 @@
+.mg-theme {
+    --mg-motion-open: 180ms;
+    --mg-motion-close: 120ms;
+    --mg-motion-press: 80ms;
+    --mg-motion-claim: 240ms;
+    --mg-motion-value: 200ms;
+    --mg-motion-state: 160ms;
+}
+
+.mg-motion-off,
+.mg-motion-off .mg-theme {
+    --mg-motion-open: 0s;
+    --mg-motion-close: 0s;
+    --mg-motion-press: 0s;
+    --mg-motion-claim: 0s;
+    --mg-motion-value: 0s;
+    --mg-motion-state: 0s;
+}

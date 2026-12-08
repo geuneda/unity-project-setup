@@ -137,6 +137,10 @@
     opacity: 0.45;
 }
 
+.mg-nav--equal .mg-nav__item {
+    flex-basis: 0;
+}
+
 .mg-nav__item--selected {
     color: var(--mg-color-ink);
     background-color: var(--mg-color-primary);
@@ -152,4 +156,395 @@
     border-width: 2px;
     border-color: var(--mg-color-raised);
     border-radius: 6px;
+}
+
+.mg-item,
+.mg-product {
+    min-width: var(--mg-control-min);
+    min-height: var(--mg-control-min);
+}
+
+.mg-item {
+    aspect-ratio: 1;
+}
+
+.mg-product {
+    aspect-ratio: 0.69;
+}
+
+.mg-item__shadow,
+.mg-item__face,
+.mg-item__lock,
+.mg-product__shadow,
+.mg-product__face,
+.mg-product__body,
+.mg-product__pic,
+.mg-product__overlay,
+.mg-row__face {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.mg-item__shadow,
+.mg-product__shadow {
+    translate: 0 var(--mg-shadow-depth);
+    background-color: var(--mg-color-shadow);
+}
+
+.mg-item__shadow,
+.mg-item__face {
+    border-radius: var(--mg-radius-control);
+}
+
+.mg-product__shadow,
+.mg-product__face,
+.mg-row__face {
+    border-radius: var(--mg-radius-card);
+}
+
+.mg-item__face,
+.mg-product__face,
+.mg-row__face {
+    background-color: var(--mg-color-cell);
+    border-width: var(--mg-outline-width);
+    border-color: var(--mg-color-outline);
+}
+
+.mg-item__art {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    right: 6px;
+    bottom: 6px;
+}
+
+.mg-item__art,
+.mg-item__lock,
+.mg-item__kind,
+.mg-item__tag,
+.mg-item__qty,
+.mg-product__amount,
+.mg-product__pic,
+.mg-product__overlay,
+.mg-product__bonus,
+.mg-product__tag,
+.mg-row__art,
+.mg-row__title,
+.mg-row__meta,
+.mg-stat__name,
+.mg-stat__value,
+.mg-stat__delta {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+}
+
+.mg-item__art,
+.mg-product__pic,
+.mg-row__art {
+    color: var(--mg-color-ink);
+    border-radius: var(--mg-radius-chip);
+    font-size: var(--mg-type-small);
+    -unity-font-style: bold;
+}
+
+.mg-item__lock {
+    color: var(--mg-color-muted);
+    font-size: var(--mg-type-caption);
+    -unity-font-style: bold;
+}
+
+.mg-item__kind,
+.mg-item__tag,
+.mg-item__qty,
+.mg-product__tag {
+    position: absolute;
+    color: var(--mg-color-raised);
+    border-radius: var(--mg-radius-chip);
+    font-size: var(--mg-type-caption);
+    -unity-font-style: bold;
+}
+
+.mg-item__kind,
+.mg-item__tag {
+    top: 2px;
+    width: 18px;
+    height: 18px;
+    background-color: var(--mg-color-chrome);
+}
+
+.mg-item__kind {
+    left: 2px;
+}
+
+.mg-item__tag {
+    right: 2px;
+}
+
+.mg-item__tag--new,
+.mg-product__tag {
+    background-color: var(--mg-color-danger);
+}
+
+.mg-item__tag,
+.mg-item__lock,
+.mg-product__tag,
+.mg-product__overlay {
+    display: none;
+}
+
+.mg-item--equipped .mg-item__tag--equipped,
+.mg-item--new .mg-item__tag--new,
+.mg-item--locked .mg-item__lock,
+.mg-product--discount .mg-product__tag,
+.mg-product--soldout .mg-product__overlay--soldout,
+.mg-product--locked .mg-product__overlay--locked {
+    display: flex;
+}
+
+.mg-item--equipped .mg-item__tag--new,
+.mg-item--locked .mg-item__art,
+.mg-item--locked .mg-item__kind,
+.mg-item--locked .mg-item__tag,
+.mg-item--locked .mg-item__qty,
+.mg-item--empty .mg-item__art,
+.mg-item--empty .mg-item__kind,
+.mg-item--empty .mg-item__tag,
+.mg-item--empty .mg-item__qty {
+    display: none;
+}
+
+.mg-item__qty {
+    right: 2px;
+    bottom: 2px;
+    height: 18px;
+    padding: 0 3px;
+    background-color: var(--mg-color-scrim);
+}
+
+.mg-item--selected .mg-item__face {
+    border-width: var(--mg-outline-width-selected);
+    border-color: var(--mg-color-selected);
+}
+
+.mg-item--equipped .mg-item__face {
+    background-color: var(--mg-color-equipped);
+}
+
+.mg-item--locked .mg-item__face,
+.mg-item--empty .mg-item__face {
+    background-color: var(--mg-color-empty);
+    border-color: var(--mg-color-muted);
+}
+
+.mg-grade-1 {
+    background-color: var(--mg-color-grade-1);
+}
+
+.mg-grade-2 {
+    background-color: var(--mg-color-grade-2);
+}
+
+.mg-grade-3 {
+    background-color: var(--mg-color-grade-3);
+}
+
+.mg-grade-4 {
+    background-color: var(--mg-color-grade-4);
+}
+
+.mg-grade-5 {
+    background-color: var(--mg-color-grade-5);
+}
+
+.mg-product__body {
+    padding: var(--mg-space-1);
+}
+
+.mg-product__amount {
+    height: 24px;
+    color: var(--mg-color-ink);
+    font-size: var(--mg-type-body);
+    -unity-font-style: bold;
+}
+
+.mg-product__art {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: var(--mg-space-1) var(--mg-space-2);
+}
+
+.mg-product__overlay {
+    color: var(--mg-color-raised);
+    background-color: var(--mg-color-scrim);
+    border-radius: var(--mg-radius-chip);
+    font-size: var(--mg-type-small);
+    -unity-font-style: bold;
+}
+
+.mg-product__bonus {
+    height: 20px;
+    color: var(--mg-color-muted);
+    font-size: var(--mg-type-caption);
+}
+
+.mg-product__price {
+    height: var(--mg-control-min);
+    min-width: var(--mg-control-min);
+    min-height: var(--mg-control-min);
+    margin: 0;
+    padding: 0;
+    color: var(--mg-color-ink);
+    background-color: var(--mg-color-primary);
+    border-width: var(--mg-outline-width);
+    border-color: var(--mg-color-outline);
+    border-radius: var(--mg-radius-control);
+    font-size: var(--mg-type-body);
+    -unity-font-style: bold;
+}
+
+.mg-product__tag {
+    left: 0;
+    top: 28px;
+    height: 18px;
+    padding: 0 var(--mg-space-1);
+}
+
+.mg-product--soldout .mg-product__price,
+.mg-product--locked .mg-product__price {
+    opacity: 0.45;
+}
+
+.mg-product--bought .mg-product__price {
+    color: var(--mg-color-muted);
+    background-color: var(--mg-color-empty);
+}
+
+.mg-stat {
+    flex-direction: row;
+    height: 32px;
+    border-bottom-width: 1px;
+    border-color: var(--mg-color-divider);
+}
+
+.mg-stat__name {
+    flex-grow: 1;
+    flex-basis: 0;
+    overflow: hidden;
+    color: var(--mg-color-ink);
+    font-size: var(--mg-type-small);
+    text-overflow: ellipsis;
+    -unity-text-align: middle-left;
+}
+
+.mg-stat__value {
+    width: 88px;
+    color: var(--mg-color-ink);
+    font-size: var(--mg-type-small);
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+}
+
+.mg-stat__delta {
+    width: 56px;
+    color: var(--mg-color-muted);
+    font-size: var(--mg-type-caption);
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+}
+
+.mg-stat--up .mg-stat__delta {
+    color: var(--mg-color-success);
+}
+
+.mg-stat--down .mg-stat__delta {
+    color: var(--mg-color-danger);
+}
+
+.mg-list {
+    margin-bottom: -8px;
+}
+
+.mg-row {
+    flex-direction: row;
+    align-items: center;
+    height: 72px;
+    margin-bottom: var(--mg-space-2);
+    padding: 0 var(--mg-space-3);
+}
+
+.mg-row__art {
+    width: var(--mg-control-min);
+    height: var(--mg-control-min);
+}
+
+.mg-row__body {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0 var(--mg-space-3);
+}
+
+.mg-row__title,
+.mg-row__meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-align: middle-left;
+}
+
+.mg-row__title {
+    height: 24px;
+    color: var(--mg-color-ink);
+    font-size: var(--mg-type-body);
+    -unity-font-style: bold;
+}
+
+.mg-row__meta {
+    height: 20px;
+    color: var(--mg-color-muted);
+    font-size: var(--mg-type-caption);
+}
+
+.mg-row__action {
+    width: 88px;
+    height: var(--mg-control-min);
+    min-width: var(--mg-control-min);
+    min-height: var(--mg-control-min);
+    margin: 0;
+    padding: 0;
+    color: var(--mg-color-ink);
+    background-color: var(--mg-color-secondary);
+    border-width: var(--mg-outline-width);
+    border-color: var(--mg-color-outline);
+    border-radius: var(--mg-radius-control);
+    font-size: var(--mg-type-small);
+    -unity-font-style: bold;
+}
+
+.mg-row--claimable .mg-row__action {
+    background-color: var(--mg-color-primary);
+}
+
+.mg-row--claimed .mg-row__action,
+.mg-row--locked .mg-row__action {
+    color: var(--mg-color-muted);
+    background-color: var(--mg-color-empty);
+}
+
+.mg-row--claimable .mg-row__face {
+    border-width: var(--mg-outline-width-selected);
+    border-color: var(--mg-color-selected);
+}
+
+.mg-row--claimed .mg-row__art,
+.mg-row--claimed .mg-row__body {
+    opacity: 0.6;
+}
+
+.mg-row--locked .mg-row__art {
+    color: var(--mg-color-muted);
+    background-color: var(--mg-color-empty);
 }

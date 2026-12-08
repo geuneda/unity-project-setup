@@ -1,0 +1,342 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MobileGameTokens.uss" />
+    <Style src="MobileGameComponents.uss" />
+    <Style src="MobileGameLayouts.uss" />
+    <Style src="MotionTimings.uss" />
+    <Style src="MotionPresets.uss" />
+    <ui:VisualElement name="screen-root" class="mg-theme mg-screen">
+        <ui:VisualElement name="safe-area" class="mg-safe-area">
+            <ui:VisualElement class="mg-header">
+                <ui:Label text="{{SCREEN_NAME}}" class="mg-header__title" />
+                <ui:Button name="close" text="닫기" class="mg-close" />
+            </ui:VisualElement>
+            <ui:VisualElement name="content" class="mg-page">
+                <ui:Label text="장착 3/6" class="mg-section" />
+                <ui:VisualElement name="equip-strip" class="mg-grid mg-grid--cols-6">
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-item mg-item--equipped mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-item__shadow" />
+                            <ui:VisualElement class="mg-item__face" />
+                            <ui:Label text="E" class="mg-item__art mg-grade-4" />
+                            <ui:Label text="무" class="mg-item__kind" />
+                            <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                            <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                            <ui:Label text="Lv.30" class="mg-item__qty" />
+                            <ui:Label text="잠김" class="mg-item__lock" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-item mg-item--equipped mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-item__shadow" />
+                            <ui:VisualElement class="mg-item__face" />
+                            <ui:Label text="R" class="mg-item__art mg-grade-3" />
+                            <ui:Label text="방" class="mg-item__kind" />
+                            <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                            <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                            <ui:Label text="Lv.12" class="mg-item__qty" />
+                            <ui:Label text="잠김" class="mg-item__lock" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-item mg-item--equipped mg-item--new mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-item__shadow" />
+                            <ui:VisualElement class="mg-item__face" />
+                            <ui:Label text="U" class="mg-item__art mg-grade-2" />
+                            <ui:Label text="장" class="mg-item__kind" />
+                            <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                            <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                            <ui:Label text="Lv.5" class="mg-item__qty" />
+                            <ui:Label text="잠김" class="mg-item__lock" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-item mg-item--empty mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-item__shadow" />
+                            <ui:VisualElement class="mg-item__face" />
+                            <ui:Label text="" class="mg-item__art mg-grade-1" />
+                            <ui:Label text="" class="mg-item__kind" />
+                            <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                            <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                            <ui:Label text="" class="mg-item__qty" />
+                            <ui:Label text="잠김" class="mg-item__lock" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-item mg-item--empty mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-item__shadow" />
+                            <ui:VisualElement class="mg-item__face" />
+                            <ui:Label text="" class="mg-item__art mg-grade-1" />
+                            <ui:Label text="" class="mg-item__kind" />
+                            <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                            <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                            <ui:Label text="" class="mg-item__qty" />
+                            <ui:Label text="잠김" class="mg-item__lock" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="mg-grid__slot">
+                        <ui:VisualElement class="mg-item mg-item--locked mg-m02 mg-m05">
+                            <ui:VisualElement class="mg-item__shadow" />
+                            <ui:VisualElement class="mg-item__face" />
+                            <ui:Label text="R" class="mg-item__art mg-grade-3" />
+                            <ui:Label text="장" class="mg-item__kind" />
+                            <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                            <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                            <ui:Label text="Lv.1" class="mg-item__qty" />
+                            <ui:Label text="잠김" class="mg-item__lock" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="filter-tabs" class="mg-tabs">
+                    <ui:Button text="전체" class="mg-tab mg-tab--selected" />
+                    <ui:Button text="무기" class="mg-tab" />
+                    <ui:Button text="방어구" class="mg-tab" />
+                    <ui:Button text="재료" class="mg-tab" />
+                </ui:VisualElement>
+                <ui:ScrollView name="inventory" class="mg-body" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                    <ui:VisualElement name="main-grid" class="mg-grid mg-grid--cols-5">
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="R" class="mg-item__art mg-grade-3" />
+                                <ui:Label text="무" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="x3" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="U" class="mg-item__art mg-grade-2" />
+                                <ui:Label text="방" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="x99" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-item--selected mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="R" class="mg-item__art mg-grade-3" />
+                                <ui:Label text="무" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="12.5K" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-item--equipped mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="E" class="mg-item__art mg-grade-4" />
+                                <ui:Label text="장" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="Lv.30" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-item--new mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="L" class="mg-item__art mg-grade-5" />
+                                <ui:Label text="무" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="x1" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="U" class="mg-item__art mg-grade-2" />
+                                <ui:Label text="재" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="x999" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-item--locked mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="E" class="mg-item__art mg-grade-4" />
+                                <ui:Label text="방" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="x1" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-item--new mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="R" class="mg-item__art mg-grade-3" />
+                                <ui:Label text="방" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="x3" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="C" class="mg-item__art mg-grade-1" />
+                                <ui:Label text="재" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="1.2M" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="E" class="mg-item__art mg-grade-4" />
+                                <ui:Label text="방" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="Lv.8" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="U" class="mg-item__art mg-grade-2" />
+                                <ui:Label text="장" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="x2" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-item--selected mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="C" class="mg-item__art mg-grade-1" />
+                                <ui:Label text="무" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="x1" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="R" class="mg-item__art mg-grade-3" />
+                                <ui:Label text="재" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="x45" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-item--locked mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="U" class="mg-item__art mg-grade-2" />
+                                <ui:Label text="재" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="x5" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="L" class="mg-item__art mg-grade-5" />
+                                <ui:Label text="장" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="Lv.1" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="U" class="mg-item__art mg-grade-2" />
+                                <ui:Label text="무" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="x7" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-item--empty mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="" class="mg-item__art mg-grade-1" />
+                                <ui:Label text="" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-item--empty mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="" class="mg-item__art mg-grade-1" />
+                                <ui:Label text="" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-item--empty mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="" class="mg-item__art mg-grade-1" />
+                                <ui:Label text="" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-grid__slot">
+                            <ui:VisualElement class="mg-item mg-item--empty mg-m02 mg-m05">
+                                <ui:VisualElement class="mg-item__shadow" />
+                                <ui:VisualElement class="mg-item__face" />
+                                <ui:Label text="" class="mg-item__art mg-grade-1" />
+                                <ui:Label text="" class="mg-item__kind" />
+                                <ui:Label text="E" class="mg-item__tag mg-item__tag--equipped" />
+                                <ui:Label text="N" class="mg-item__tag mg-item__tag--new" />
+                                <ui:Label text="" class="mg-item__qty" />
+                                <ui:Label text="잠김" class="mg-item__lock" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -25,6 +25,14 @@ Reapply when screen size, safe area, or root geometry changes.
   geometry work.
 - Use `UsageHints.DynamicTransform` only for elements that truly transform frequently.
 
+## USS
+
+- `:last-child` is ignored with an "Unknown pseudo class" warning (seen on 6000.7). Remove the
+  trailing gap with a negative margin on the container instead.
+- USS has no `box-shadow`. Draw depth with a dedicated shadow element or a thicker bottom border.
+- Border width and font size change box sizes. Put outlines on an absolutely positioned face element
+  and give text boxes a fixed height, so swapping the token file does not move the layout.
+
 ## Art and text
 
 - Import scalable panel/button art as Sprite and configure borders for 9-slice.

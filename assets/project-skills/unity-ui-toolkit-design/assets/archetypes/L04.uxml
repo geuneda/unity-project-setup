@@ -1,0 +1,73 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MobileGameTokens.uss" />
+    <Style src="MobileGameComponents.uss" />
+    <Style src="MobileGameLayouts.uss" />
+    <Style src="MotionTimings.uss" />
+    <Style src="MotionPresets.uss" />
+    <ui:VisualElement name="screen-root" class="mg-theme mg-overlay mg-m01 mg-m01--open">
+        <ui:VisualElement name="safe-area" class="mg-safe-area">
+            <ui:VisualElement name="frame" class="mg-center">
+                <ui:VisualElement name="panel" class="mg-panel mg-panel--tall mg-m01__panel">
+                    <ui:VisualElement class="mg-panel__shadow" />
+                    <ui:VisualElement class="mg-panel__face" />
+                    <ui:VisualElement class="mg-panel__head">
+                        <ui:Label text="{{SCREEN_NAME}}" class="mg-panel__title" />
+                        <ui:Button name="close" text="닫기" class="mg-close" />
+                    </ui:VisualElement>
+                    <ui:ScrollView name="stat-list" class="mg-body" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                        <ui:Label text="기본" class="mg-section" />
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="체력" class="mg-stat__name" />
+                            <ui:Label text="12,480" class="mg-stat__value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="공격력" class="mg-stat__name" />
+                            <ui:Label text="1,035" class="mg-stat__value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="방어력" class="mg-stat__name" />
+                            <ui:Label text="372" class="mg-stat__value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="공격 속도" class="mg-stat__name" />
+                            <ui:Label text="1.25" class="mg-stat__value" />
+                        </ui:VisualElement>
+                        <ui:Label text="고급" class="mg-section mg-section--spaced" />
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="치명타 확률" class="mg-stat__name" />
+                            <ui:Label text="12.5%" class="mg-stat__value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="치명타 피해" class="mg-stat__name" />
+                            <ui:Label text="200%" class="mg-stat__value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="회피" class="mg-stat__name" />
+                            <ui:Label text="3.0%" class="mg-stat__value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="흡혈" class="mg-stat__name" />
+                            <ui:Label text="0%" class="mg-stat__value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="피해 감소" class="mg-stat__name" />
+                            <ui:Label text="8.0%" class="mg-stat__value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="기절 저항" class="mg-stat__name" />
+                            <ui:Label text="15%" class="mg-stat__value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="스킬 쿨다운 감소" class="mg-stat__name" />
+                            <ui:Label text="10%" class="mg-stat__value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mg-stat">
+                            <ui:Label text="획득 경험치" class="mg-stat__name" />
+                            <ui:Label text="+25%" class="mg-stat__value" />
+                        </ui:VisualElement>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

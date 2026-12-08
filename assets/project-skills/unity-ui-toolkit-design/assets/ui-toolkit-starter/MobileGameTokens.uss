@@ -13,6 +13,18 @@
     --mg-color-danger: rgb(241, 61, 80);
     --mg-color-outline: rgb(39, 42, 52);
     --mg-color-scrim: rgba(15, 18, 28, 0.72);
+    --mg-color-shadow: rgb(16, 92, 140);
+    --mg-color-cell: rgb(255, 255, 255);
+    --mg-color-selected: rgb(255, 122, 0);
+    --mg-color-equipped: rgb(255, 234, 160);
+    --mg-color-empty: rgb(205, 224, 234);
+    --mg-color-success: rgb(36, 150, 60);
+    --mg-color-divider: rgba(39, 42, 52, 0.2);
+    --mg-color-grade-1: rgb(170, 176, 186);
+    --mg-color-grade-2: rgb(96, 196, 104);
+    --mg-color-grade-3: rgb(80, 150, 245);
+    --mg-color-grade-4: rgb(178, 102, 232);
+    --mg-color-grade-5: rgb(255, 170, 40);
 
     --mg-space-1: 4px;
     --mg-space-2: 8px;
@@ -36,4 +48,6 @@
     --mg-button-height: 52px;
     --mg-nav-height: 68px;
     --mg-outline-width: 3px;
+    --mg-outline-width-selected: 5px;
+    --mg-shadow-depth: 4px;
 }

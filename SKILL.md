@@ -108,7 +108,7 @@ python3 "$SKILL_DIR/scripts/install_agent_skills.py" "$UP"
 다음 두 스킬을 `.claude/skills`와 `.agents/skills`에 모두 설치한다:
 
 - `unity-ui-toolkit-design`: UXML/USS, PanelSettings, UIDocument, Safe Area, 모바일 게임 화면,
-  레퍼런스 재현, 품질 감사, Unity CLI 시각 검증.
+  레퍼런스 재현, 품질 감사, Unity CLI 시각 검증, 레이아웃 원형·연출 프리셋 키트.
 - `verify-loop`: 컴파일 확인 → 실제 Play Mode 에서 입력 조작 → Game View PNG 육안검증.
 
 UI Toolkit 작업에서는 `unity-ui-toolkit-design`을 먼저 사용하고 최종 검증은 `verify-loop`로
